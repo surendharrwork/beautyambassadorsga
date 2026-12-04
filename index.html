@@ -435,17 +435,31 @@
     /* ==========================================================================
        3. HERO FOCUS -> COMPRESS -> JUMBLE -> CONVERGE -> GLASS SHATTER OVERLAY
        ========================================================================== */
+    html:has(#hero-bombard-overlay.is-active) {
+      overflow: hidden;
+    }
     #hero-bombard-overlay {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 35;
+      z-index: 130;
       overflow: hidden;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.35s ease;
     }
     #hero-bombard-overlay.is-active {
       opacity: 1;
+      pointer-events: auto;
+      touch-action: none;
+      transition: none;
+    }
+    #hero-bombard-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--bg-canvas) 45%, transparent);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
     }
     #hero-bombard-canvas {
       position: absolute;
@@ -836,6 +850,143 @@
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.4);
       cursor: pointer;
     }
+
+    /* Phone and tablet layouts */
+    @media (max-width: 1023px) {
+      #site-header { position: relative; }
+      #site-header .atelier-header-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        height: auto;
+        gap: 0.5rem 1rem;
+        padding-block: 0.875rem 0;
+      }
+      #site-header .atelier-header-layout > a > span { flex-shrink: 0; }
+      #site-header .atelier-header-layout > nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        border-top: 1px solid var(--border-hairline);
+        text-align: center;
+      }
+      #site-header .atelier-header-layout > nav > a {
+        display: grid;
+        place-items: center;
+        min-height: 44px;
+      }
+      #site-header .atelier-header-actions > button { display: inline-flex; min-height: 44px; }
+      #hero-section { min-height: 0; }
+      .hero-content-wrap > .grid { gap: 2rem; }
+      .hero-content-wrap { padding-block: 2.5rem 3rem; }
+      #hero-parallax-portrait { left: 0; bottom: -1rem; }
+      #rituals .service-filter-bar { top: 0; }
+      #category-tabs button, #atelier-tool-buttons button { min-height: 44px; }
+      #lookbook, #rituals, #process, #consultation, #vip-footer {
+        padding-block: clamp(3rem, 8vw, 4.75rem);
+      }
+    }
+
+    @media (max-width: 639px) {
+      #site-header .atelier-header-layout { grid-template-columns: minmax(0, 1fr); }
+      #site-header .atelier-header-layout > nav { grid-row: 3; }
+      #site-header .atelier-header-layout > a { grid-row: 1; }
+      #site-header .atelier-header-actions { grid-row: 2; }
+      #site-header .atelier-header-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.375rem;
+      }
+      #site-header .atelier-header-actions > button {
+        justify-content: center;
+        padding-inline: 0.25rem !important;
+        font-size: 0.6875rem;
+        text-align: center;
+      }
+      .hero-content-wrap h1 { font-size: clamp(2.125rem, 10.5vw, 3.75rem); }
+      .hero-content-wrap h1 .line-mask { max-width: 100%; }
+      .hero-content-wrap .eyebrow-pill { letter-spacing: 0.1em; }
+      #hero-section .hero-actions { display: grid; gap: 0.625rem; }
+      #hero-section .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem;
+        padding-top: 1rem;
+      }
+      #hero-section .hero-metrics > :last-child { grid-column: 1 / -1; text-align: left; }
+      #hero-section .hero-metrics button { min-height: 44px; }
+      #hero-section .hero-image-caption {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+        inset-inline: 1rem;
+        bottom: 1rem;
+      }
+      #hero-section .hero-image-caption div > :last-child { font-size: clamp(1.25rem, 5vw, 1.5rem); }
+      #hero-parallax-portrait {
+        display: block;
+        position: relative;
+        inset: auto;
+        width: 68%;
+        margin: -0.75rem 0 0 auto;
+      }
+      #hero-parallax-portrait > :first-child { aspect-ratio: 4 / 3; }
+      main h2.shimmer-heading { font-size: clamp(1.75rem, 8vw, 2.375rem); }
+      #lookbook-track {
+        gap: 0.875rem;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1.25rem;
+      }
+      #lookbook-track > article {
+        width: min(19rem, 78vw);
+        scroll-snap-align: start;
+      }
+      .service-row > :first-child > :last-child { flex-wrap: wrap; }
+      #service-search-input, #booking-form .atelier-input {
+        min-height: 44px;
+        min-width: 0;
+        font-size: 16px;
+      }
+      #consultation .quiz-toolbar { gap: 0.5rem; }
+      #consultation .quiz-toolbar button { min-height: 44px; flex-shrink: 0; }
+      #vip-footer { overflow-wrap: anywhere; padding-bottom: 6rem; }
+      #lookbook-lightbox > div, #booking-overlay > aside {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      #lookbook-lightbox > div { max-height: calc(100dvh - 2rem); }
+      #booking-overlay > aside {
+        max-width: none;
+        padding: 1.25rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+      }
+      #booking-overlay button, #lookbook-lightbox .atelier-icon-btn {
+        min-height: 44px;
+        flex-shrink: 0;
+      }
+      #salon-intro .intro-footer-controls { bottom: max(1rem, env(safe-area-inset-bottom)); }
+      .intro-footer-controls button { min-height: 44px; }
+    }
+
+    @media (max-width: 767px) {
+      #marco-guide-root, #marco-summon-btn { bottom: max(0.75rem, env(safe-area-inset-bottom)); right: 0.75rem; }
+      #marco-guide-root.is-left { left: 0.75rem; right: auto; }
+      #marco-guide-root { gap: 0.25rem; }
+      #marco-guide-root:not(.is-visible) > * { pointer-events: none; visibility: hidden; }
+      .marco-bubble { width: min(19rem, calc(100vw - 1.5rem)); max-height: 52dvh; overflow-y: auto; }
+      .marco-bubble button { min-height: 28px; }
+      #marco-summon-btn { min-height: 44px; }
+      #marco-canvas-wrap { width: 72px; height: 84px; }
+      #marco-canvas-wrap canvas { width: 100% !important; height: 100% !important; }
+    }
+
+    @media (max-width: 1023px) and (max-height: 480px) {
+      #marco-guide-root { flex-direction: row-reverse; align-items: flex-end; }
+      #marco-guide-root.is-left { flex-direction: row; align-items: flex-end; }
+      .marco-bubble { max-height: 52dvh; width: min(19rem, 70vw); }
+      #marco-canvas-wrap { width: 72px; height: 84px; }
+      #marco-canvas-wrap canvas { width: 100% !important; height: 100% !important; }
+      #lookbook-lightbox > div { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+    }
   </style>
 </head>
 <body class="selection:bg-gold selection:text-canvas">
@@ -947,7 +1098,7 @@
        STICKY ANIMATED EDITORIAL HEADER
        ======================================================================== -->
   <header id="site-header" class="atelier-header sticky top-0 z-50 bg-elevated backdrop-blur-md border-b border-hairline">
-    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-20 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-5 sm:px-10 atelier-header-layout h-20 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-3 group" data-cursor="Home">
         <span class="w-10 h-10 rounded-full border-2 border-gold bg-goldSoft flex items-center justify-center font-serif italic font-semibold text-base text-gold group-hover:bg-gold group-hover:text-canvas transition-colors">
           BA
@@ -969,7 +1120,7 @@
         <a href="#consultation" class="ink-link text-ink hover:text-gold transition-colors">Quiz</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3.5">
+      <div class="atelier-header-actions flex items-center gap-2.5 sm:gap-3.5">
         <button
           type="button"
           onclick="replaySalonIntro()"
@@ -1004,18 +1155,18 @@
   <!-- ========================================================================
        MAIN CONTENT
        ======================================================================== -->
+  <!-- Hero Focus -> Compress -> Jumble -> Converge -> Glass Shatter Overlay -->
+  <div id="hero-bombard-overlay" aria-hidden="true">
+    <canvas id="hero-bombard-canvas"></canvas>
+    <div id="hero-bombard-tools"></div>
+  </div>
+
   <main id="top">
 
     <!-- ======================================================================
          HERO SECTION (WITH FOCUS -> COMPRESS -> JUMBLE -> SHATTER REVEAL)
          ====================================================================== -->
     <section id="hero-section" class="relative min-h-[86vh] flex items-center border-b border-hairline overflow-hidden">
-
-      <!-- Hero Focus -> Compress -> Jumble -> Converge -> Glass Shatter Overlay -->
-      <div id="hero-bombard-overlay" aria-hidden="true">
-        <canvas id="hero-bombard-canvas"></canvas>
-        <div id="hero-bombard-tools"></div>
-      </div>
 
       <div class="hero-content-wrap relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-10 py-14 lg:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -1037,7 +1188,7 @@
               Alpharetta’s premier full-service hair salon &amp; spa—offering expert cuts, balayage &amp; global color, Dermalogica &amp; Hydro facials, keratin &amp; hair spa, waxing &amp; threading, bridal makeup, lashes, and henna mehendi.
             </p>
 
-            <div class="flex flex-wrap items-center gap-4 pt-1">
+            <div class="hero-actions flex flex-wrap items-center gap-4 pt-1">
               <button
                 type="button"
                 onclick="openBookingDrawer()"
@@ -1053,7 +1204,7 @@
             </div>
 
             <!-- Metrics Bar + Replay Hero Burst -->
-            <div class="grid grid-cols-3 gap-4 pt-7 border-t border-hairline max-w-lg items-center">
+            <div class="hero-metrics grid grid-cols-3 gap-4 pt-7 border-t border-hairline max-w-lg items-center">
               <div class="p-3 rounded-xl bg-card border border-hairline">
                 <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">4.9 ★</p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-inkMuted mt-0.5">518+ Reviews</p>
@@ -1088,7 +1239,7 @@
                     referrerpolicy="no-referrer"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-                  <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                  <div class="hero-image-caption absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
                     <div>
                       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5D99B]">Signature Spa</p>
                       <p class="font-serif text-2xl italic font-medium drop-shadow">Hydro &amp; Dermalogica Facials</p>
@@ -1203,7 +1354,7 @@
         </div>
 
         <!-- Sticky Category Filter with Pill Tabs -->
-        <div class="sticky top-20 z-30 bg-elevated backdrop-blur-md border-y border-hairline py-3.5 mb-8 -mx-5 px-5 sm:mx-0 sm:px-0">
+        <div class="service-filter-bar sticky top-20 z-30 bg-elevated backdrop-blur-md border-y border-hairline py-3.5 mb-8 -mx-5 px-5 sm:mx-0 sm:px-0">
           <div id="category-tabs" class="relative flex items-center gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar">
             <!-- Populated via JS -->
           </div>
@@ -1355,7 +1506,7 @@
         </div>
 
         <div class="atelier-card p-6 sm:p-10">
-          <div class="flex items-center justify-between border-b border-hairline pb-4 mb-8 text-xs font-semibold uppercase tracking-[0.18em]">
+          <div class="quiz-toolbar flex items-center justify-between border-b border-hairline pb-4 mb-8 text-xs font-semibold uppercase tracking-[0.18em]">
             <span id="triage-step-label" class="text-gold">Step 01 of 03 • Primary Focus</span>
             <button type="button" onclick="resetTriage()" class="px-3 py-1 rounded-full border border-hairline text-ink hover:border-gold hover:text-gold transition-colors cursor-pointer">
               Reset Quiz
@@ -2352,8 +2503,8 @@
       toolsLayer.innerHTML = '';
 
       const rect = overlay.getBoundingClientRect();
-      const w = Math.max(320, rect.width || window.innerWidth);
-      const h = Math.max(460, rect.height || window.innerHeight * 0.85);
+      const w = rect.width;
+      const h = rect.height;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -2422,7 +2573,6 @@
 
       const start = performance.now();
       const totalDur = 3.55;
-      let heroRevealed = false;
       let sfxCompressPlayed = false;
       let sfxReleasePlayed = false;
       let sfxConvergePlayed = false;
@@ -2436,9 +2586,9 @@
         const glassAlpha = t < 2.15 ? 1 : Math.max(0, 1 - (t - 2.15) / 0.35);
         if (glassAlpha > 0) {
           const bgGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.72);
-          bgGrad.addColorStop(0, `rgba(254, 250, 242, ${0.98 * glassAlpha})`);
-          bgGrad.addColorStop(0.65, `rgba(241, 232, 217, ${0.96 * glassAlpha})`);
-          bgGrad.addColorStop(1, `rgba(225, 210, 187, ${0.94 * glassAlpha})`);
+          bgGrad.addColorStop(0, `rgba(254, 250, 242, ${0.62 * glassAlpha})`);
+          bgGrad.addColorStop(0.65, `rgba(241, 232, 217, ${0.51 * glassAlpha})`);
+          bgGrad.addColorStop(1, `rgba(225, 210, 187, ${0.43 * glassAlpha})`);
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, w, h);
 
@@ -2518,10 +2668,6 @@
             sfxShatterPlayed = true;
             AtelierAudio.playHeroGlassShatter();
           }
-          if (!heroRevealed) {
-            heroRevealed = true;
-            document.body.classList.add('hero-unveiled');
-          }
           const st = t - 2.15;
 
           // Brief spiderweb crack flash
@@ -2574,6 +2720,7 @@
         if (t < totalDur) {
           heroBombardRAF = requestAnimationFrame(tick);
         } else {
+          heroBombardRAF = null;
           overlay.classList.remove('is-active');
           toolsLayer.innerHTML = '';
           ctx.clearRect(0, 0, w, h);
